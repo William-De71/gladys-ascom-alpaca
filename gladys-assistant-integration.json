@@ -1,0 +1,669 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "ASCOM Alpaca",
+  "description": {
+    "en": "Your astronomy observatory in Gladys: roof, telescope, sky safety and weather, via ASCOM Alpaca.",
+    "fr": "Votre observatoire d’astronomie dans Gladys : toit, télescope, sécurité et météo du ciel.",
+    "de": "Deine Sternwarte in Gladys: Dach, Teleskop, Sicherheit und Himmelswetter über ASCOM Alpaca.",
+    "es": "Tu observatorio astronómico en Gladys: techo, telescopio, seguridad y meteo vía ASCOM Alpaca."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-ascom-alpaca:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["leisure", "environment", "protocols"],
+  "keywords": [
+    "ASCOM",
+    "Alpaca",
+    "astronomy",
+    "observatory",
+    "telescope",
+    "roll-off roof",
+    "astronomie",
+    "observatoire",
+    "Sternwarte",
+    "observatorio"
+  ],
+  "transports": ["local"],
+  "network_discovery": [
+    {
+      "type": "udp-active-broadcast",
+      "ports": [32227]
+    }
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-ascom-alpaca/main/cover.jpg",
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "ASCOM Alpaca",
+        "fr": "ASCOM Alpaca",
+        "de": "ASCOM Alpaca",
+        "es": "ASCOM Alpaca"
+      },
+      "description": {
+        "en": "Gladys reads and drives the devices of your observatory through ASCOM Alpaca, the network standard of astronomy software: safety monitor, weather station, roll-off roof or dome, telescope mount, cover and flat panel, switch boxes.\n1. Start your Alpaca server (ASCOM Remote, a device with Alpaca built in, INDIGO, the Alpaca simulators…).\n2. Leave the search on, or enter the address of the server below.\n3. Press “Test the connection”, then add your devices from the Discover tab.\nEverything stays on your network.",
+        "fr": "Gladys lit et pilote les appareils de votre observatoire grâce à ASCOM Alpaca, le standard réseau des logiciels d’astronomie : moniteur de sécurité, station météo, toit roulant ou coupole, monture du télescope, cache et panneau de flat, boîtiers de prises.\n1. Démarrez votre serveur Alpaca (ASCOM Remote, un appareil Alpaca natif, INDIGO, les simulateurs Alpaca…).\n2. Laissez la recherche activée, ou saisissez l’adresse du serveur ci-dessous.\n3. Cliquez sur « Tester la connexion », puis ajoutez vos appareils depuis l’onglet Découverte.\nTout reste sur votre réseau.",
+        "de": "Gladys liest und steuert die Geräte deiner Sternwarte über ASCOM Alpaca, den Netzwerkstandard der Astronomie-Software: Sicherheitsmonitor, Wetterstation, Rolldach oder Kuppel, Teleskopmontierung, Abdeckung und Flatpanel, Schaltboxen.\n1. Starte deinen Alpaca-Server (ASCOM Remote, ein Gerät mit eingebautem Alpaca, INDIGO, die Alpaca-Simulatoren…).\n2. Lass die Suche an oder gib unten die Adresse des Servers ein.\n3. Klicke auf „Verbindung testen“ und füge deine Geräte im Tab Erkennung hinzu.\nAlles bleibt in deinem Netzwerk.",
+        "es": "Gladys lee y controla los dispositivos de tu observatorio mediante ASCOM Alpaca, el estándar de red del software de astronomía: monitor de seguridad, estación meteorológica, techo corredizo o cúpula, montura del telescopio, tapa y panel de flats, cajas de interruptores.\n1. Inicia tu servidor Alpaca (ASCOM Remote, un dispositivo con Alpaca integrado, INDIGO, los simuladores Alpaca…).\n2. Deja la búsqueda activada o introduce abajo la dirección del servidor.\n3. Pulsa «Probar la conexión» y añade tus dispositivos desde la pestaña Descubrir.\nTodo se queda en tu red."
+      },
+      "links": [
+        {
+          "url": "https://ascom-standards.org/AlpacaDeveloper/Index.htm",
+          "label": {
+            "en": "ASCOM Alpaca",
+            "fr": "ASCOM Alpaca",
+            "de": "ASCOM Alpaca",
+            "es": "ASCOM Alpaca"
+          }
+        },
+        {
+          "url": "https://github.com/ASCOMInitiative/ASCOM.Alpaca.Simulators",
+          "label": {
+            "en": "Alpaca simulators (to try without hardware)",
+            "fr": "Simulateurs Alpaca (pour essayer sans matériel)",
+            "de": "Alpaca-Simulatoren (zum Ausprobieren ohne Hardware)",
+            "es": "Simuladores Alpaca (para probar sin hardware)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "discovery",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Search the network for Alpaca servers",
+        "fr": "Chercher les serveurs Alpaca sur le réseau",
+        "de": "Netzwerk nach Alpaca-Servern durchsuchen",
+        "es": "Buscar servidores Alpaca en la red"
+      },
+      "description": {
+        "en": "Gladys broadcasts the Alpaca discovery message (UDP 32227) at start-up and at each scan.",
+        "fr": "Gladys diffuse le message de découverte Alpaca (UDP 32227) au démarrage et à chaque recherche.",
+        "de": "Gladys sendet die Alpaca-Erkennungsnachricht (UDP 32227) beim Start und bei jeder Suche.",
+        "es": "Gladys difunde el mensaje de descubrimiento Alpaca (UDP 32227) al iniciar y en cada búsqueda."
+      }
+    },
+    {
+      "key": "servers",
+      "type": "string",
+      "label": {
+        "en": "Alpaca servers (optional)",
+        "fr": "Serveurs Alpaca (facultatif)",
+        "de": "Alpaca-Server (optional)",
+        "es": "Servidores Alpaca (opcional)"
+      },
+      "description": {
+        "en": "Addresses to reach without discovery, separated by commas; port 11111 when absent.",
+        "fr": "Adresses à joindre sans découverte, séparées par des virgules ; port 11111 s’il manque.",
+        "de": "Adressen, die ohne Erkennung erreicht werden, durch Kommas getrennt; Port 11111, wenn er fehlt.",
+        "es": "Direcciones a alcanzar sin descubrimiento, separadas por comas; puerto 11111 si falta."
+      },
+      "placeholder": {
+        "en": "192.168.1.30:11111, 192.168.1.31:32323",
+        "fr": "192.168.1.30:11111, 192.168.1.31:32323",
+        "de": "192.168.1.30:11111, 192.168.1.31:32323",
+        "es": "192.168.1.30:11111, 192.168.1.31:32323"
+      }
+    },
+    {
+      "key": "poll_seconds",
+      "type": "select",
+      "default": "5",
+      "label": {
+        "en": "Reading interval",
+        "fr": "Intervalle de lecture",
+        "de": "Leseintervall",
+        "es": "Intervalo de lectura"
+      },
+      "description": {
+        "en": "The weather station is read every 30 s at most.",
+        "fr": "La station météo est lue toutes les 30 s au plus.",
+        "de": "Die Wetterstation wird höchstens alle 30 s gelesen.",
+        "es": "La estación meteorológica se lee cada 30 s como máximo."
+      },
+      "options": [
+        {
+          "value": "2",
+          "label": {
+            "en": "2 seconds",
+            "fr": "2 secondes",
+            "de": "2 Sekunden",
+            "es": "2 segundos"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "5 seconds",
+            "fr": "5 secondes",
+            "de": "5 Sekunden",
+            "es": "5 segundos"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "10 seconds",
+            "fr": "10 secondes",
+            "de": "10 Sekunden",
+            "es": "10 segundos"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "30 seconds",
+            "fr": "30 secondes",
+            "de": "30 Sekunden",
+            "es": "30 segundos"
+          }
+        }
+      ]
+    },
+    {
+      "key": "control_section",
+      "type": "section",
+      "label": {
+        "en": "Control of the hardware",
+        "fr": "Commande du matériel",
+        "de": "Steuerung der Hardware",
+        "es": "Control del hardware"
+      },
+      "description": {
+        "en": "A roof that closes on a raised telescope, or a mount that moves at the wrong moment, can damage your equipment. By default Gladys only reads. Allow the control only once your drivers protect the hardware (park sensor, interlocks), and test every scene in daylight.",
+        "fr": "Un toit qui se ferme sur un télescope levé, ou une monture qui bouge au mauvais moment, peut abîmer votre matériel. Par défaut, Gladys ne fait que lire. N’autorisez la commande qu’une fois que vos pilotes protègent le matériel (capteur de parcage, verrouillages), et testez chaque scène de jour.",
+        "de": "Ein Dach, das sich über einem aufgerichteten Teleskop schließt, oder eine Montierung, die sich im falschen Moment bewegt, kann deine Ausrüstung beschädigen. Standardmäßig liest Gladys nur. Erlaube die Steuerung erst, wenn deine Treiber die Hardware schützen (Parksensor, Verriegelungen), und teste jede Szene bei Tageslicht.",
+        "es": "Un techo que se cierra sobre un telescopio levantado, o una montura que se mueve en el mal momento, puede dañar tu equipo. Por defecto Gladys solo lee. Permite el control solo cuando tus controladores protejan el hardware (sensor de aparcado, enclavamientos), y prueba cada escena de día."
+      }
+    },
+    {
+      "key": "allow_control",
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Allow the control",
+        "fr": "Autoriser la commande",
+        "de": "Steuerung erlauben",
+        "es": "Permitir el control"
+      },
+      "description": {
+        "en": "Roof, shutter, cover, flat panel, tracking, park and switches from Gladys.",
+        "fr": "Toit, cimier, cache, panneau de flat, suivi, parcage et prises depuis Gladys.",
+        "de": "Dach, Spalt, Abdeckung, Flatpanel, Nachführung, Parken und Schalter aus Gladys.",
+        "es": "Techo, compuerta, tapa, panel de flats, seguimiento, aparcado e interruptores desde Gladys."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the device texts",
+        "fr": "Langue des textes de l'appareil",
+        "de": "Sprache der Gerätetexte",
+        "es": "Idioma de los textos del dispositivo"
+      },
+      "description": {
+        "en": "Names of the features and statuses. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et états. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und Status. Automatisch: die Sprache deines Dashboards.",
+        "es": "Nombres de las funciones y estados. Automático: el idioma de tu panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Searches the network, reaches the servers and lists their devices.",
+        "fr": "Cherche sur le réseau, contacte les serveurs et liste leurs appareils.",
+        "de": "Durchsucht das Netzwerk, kontaktiert die Server und listet ihre Geräte auf.",
+        "es": "Busca en la red, contacta con los servidores y lista sus dispositivos."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "observatory",
+      "icon": "star",
+      "label": {
+        "en": "Observatory",
+        "fr": "Observatoire",
+        "de": "Sternwarte",
+        "es": "Observatorio"
+      },
+      "description": {
+        "en": "Safety, roof, telescope, cover and the sky; open, close, secure.",
+        "fr": "Sécurité, toit, télescope, cache et le ciel ; ouvrir, fermer, sécuriser.",
+        "de": "Sicherheit, Dach, Teleskop, Abdeckung und Himmel; öffnen, schließen, sichern.",
+        "es": "Seguridad, techo, telescopio, tapa y el cielo; abrir, cerrar, asegurar."
+      },
+      "action_timeout_seconds": 120
+    },
+    {
+      "key": "devices",
+      "icon": "server",
+      "label": {
+        "en": "Alpaca devices",
+        "fr": "Appareils Alpaca",
+        "de": "Alpaca-Geräte",
+        "es": "Dispositivos Alpaca"
+      },
+      "description": {
+        "en": "Every Alpaca device, answering or not, and its server.",
+        "fr": "Chaque appareil Alpaca, qu’il réponde ou non, et son serveur.",
+        "de": "Jedes Alpaca-Gerät, ob es antwortet oder nicht, und sein Server.",
+        "es": "Cada dispositivo Alpaca, responda o no, y su servidor."
+      },
+      "action_timeout_seconds": 60
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "shutter_error",
+      "label": {
+        "en": "A roof or cover is in error",
+        "fr": "Un toit ou un cache est en erreur",
+        "de": "Ein Dach oder eine Abdeckung meldet einen Fehler",
+        "es": "Un techo o una tapa está en error"
+      },
+      "description": {
+        "en": "The roof, the dome shutter or the cover reports the Error state (blocked, sensor fault…).",
+        "fr": "Le toit, le cimier de la coupole ou le cache signale l’état Erreur (bloqué, défaut de capteur…).",
+        "de": "Dach, Kuppelspalt oder Abdeckung melden den Status Fehler (blockiert, Sensorfehler…).",
+        "es": "El techo, la compuerta de la cúpula o la tapa indican el estado Error (bloqueado, fallo de sensor…)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : n’importe lequel.",
+            "de": "Leer: jedes.",
+            "es": "Vacío: cualquiera."
+          }
+        },
+        {
+          "key": "kind",
+          "type": "select",
+          "label": {
+            "en": "Kind",
+            "fr": "Type",
+            "de": "Art",
+            "es": "Tipo"
+          },
+          "description": {
+            "en": "Empty: both.",
+            "fr": "Vide : les deux.",
+            "de": "Leer: beide.",
+            "es": "Vacío: ambos."
+          },
+          "options": [
+            {
+              "value": "roof",
+              "label": {
+                "en": "Roof or dome shutter",
+                "fr": "Toit ou cimier",
+                "de": "Dach oder Kuppelspalt",
+                "es": "Techo o compuerta"
+              }
+            },
+            {
+              "value": "cover",
+              "label": {
+                "en": "Cover",
+                "fr": "Cache",
+                "de": "Abdeckung",
+                "es": "Tapa"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Kind (roof, cover)",
+            "fr": "Type (roof, cover)",
+            "de": "Art (roof, cover)",
+            "es": "Tipo (roof, cover)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "An Alpaca device stops or starts answering",
+        "fr": "Un appareil Alpaca ne répond plus ou répond à nouveau",
+        "de": "Ein Alpaca-Gerät antwortet nicht mehr oder wieder",
+        "es": "Un dispositivo Alpaca deja de responder o vuelve a responder"
+      },
+      "description": {
+        "en": "Its server is off, the network is cut, the driver crashed — or everything is back.",
+        "fr": "Son serveur est éteint, le réseau coupé, le pilote planté — ou tout revient.",
+        "de": "Sein Server ist aus, das Netzwerk getrennt, der Treiber abgestürzt — oder alles ist zurück.",
+        "es": "Su servidor está apagado, la red cortada, el controlador caído — o todo vuelve."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Empty: any.",
+            "fr": "Vide : n’importe lequel.",
+            "de": "Leer: jedes.",
+            "es": "Vacío: cualquiera."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
+          "description": {
+            "en": "Empty: both.",
+            "fr": "Vide : les deux.",
+            "de": "Leer: beide.",
+            "es": "Vacío: ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "No longer answers",
+                "fr": "Ne répond plus",
+                "de": "Antwortet nicht mehr",
+                "es": "Deja de responder"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Answers again",
+                "fr": "Répond à nouveau",
+                "de": "Antwortet wieder",
+                "es": "Vuelve a responder"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Change (lost, back)",
+            "fr": "Changement (lost, back)",
+            "de": "Änderung (lost, back)",
+            "es": "Cambio (lost, back)"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "secure_observatory",
+      "timeout_seconds": 120,
+      "label": {
+        "en": "Secure the observatory",
+        "fr": "Mettre l’observatoire en sécurité",
+        "de": "Sternwarte sichern",
+        "es": "Asegurar el observatorio"
+      },
+      "description": {
+        "en": "Parks the telescopes, waits for them, then closes the roofs and the covers and turns the flat panels off. Needs “Allow the control”.",
+        "fr": "Parque les télescopes, les attend, puis ferme les toits et les caches et éteint les panneaux de flat. Nécessite « Autoriser la commande ».",
+        "de": "Parkt die Teleskope, wartet auf sie, schließt dann Dächer und Abdeckungen und schaltet die Flatpanels aus. Erfordert „Steuerung erlauben“.",
+        "es": "Aparca los telescopios, los espera, luego cierra los techos y las tapas y apaga los paneles de flats. Requiere «Permitir el control»."
+      },
+      "fields": [
+        {
+          "key": "park_telescopes",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Park the telescopes",
+            "fr": "Parquer les télescopes",
+            "de": "Teleskope parken",
+            "es": "Aparcar los telescopios"
+          }
+        },
+        {
+          "key": "close_roofs",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Close the roofs and domes",
+            "fr": "Fermer les toits et coupoles",
+            "de": "Dächer und Kuppeln schließen",
+            "es": "Cerrar techos y cúpulas"
+          }
+        },
+        {
+          "key": "close_covers",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Close the covers, flat panels off",
+            "fr": "Fermer les caches, éteindre les panneaux",
+            "de": "Abdeckungen schließen, Flatpanels aus",
+            "es": "Cerrar las tapas, apagar los paneles"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "commands",
+          "type": "number",
+          "label": {
+            "en": "Commands sent",
+            "fr": "Commandes envoyées",
+            "de": "Gesendete Befehle",
+            "es": "Órdenes enviadas"
+          }
+        },
+        {
+          "key": "errors",
+          "type": "string",
+          "label": {
+            "en": "Errors",
+            "fr": "Erreurs",
+            "de": "Fehler",
+            "es": "Errores"
+          }
+        }
+      ]
+    },
+    {
+      "key": "park",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Park a telescope or dome",
+        "fr": "Parquer un télescope ou une coupole",
+        "de": "Teleskop oder Kuppel parken",
+        "es": "Aparcar un telescopio o cúpula"
+      },
+      "description": {
+        "en": "Needs “Allow the control”.",
+        "fr": "Nécessite « Autoriser la commande ».",
+        "de": "Erfordert „Steuerung erlauben“.",
+        "es": "Requiere «Permitir el control»."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "unpark",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Unpark a telescope",
+        "fr": "Déparquer un télescope",
+        "de": "Teleskop entparken",
+        "es": "Desaparcar un telescopio"
+      },
+      "description": {
+        "en": "Needs “Allow the control”.",
+        "fr": "Nécessite « Autoriser la commande ».",
+        "de": "Erfordert „Steuerung erlauben“.",
+        "es": "Requiere «Permitir el control»."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        }
+      ]
+    }
+  ]
+}

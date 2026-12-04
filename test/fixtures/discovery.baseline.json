@@ -1,0 +1,398 @@
+{
+  "devices": {
+    "safety": {
+      "external_id": "ext:test-integration:safetymonitor:u-safety",
+      "should_poll": false,
+      "params": ["ALPACA_HOST", "ALPACA_PORT", "ALPACA_TYPE", "ALPACA_NUMBER", "ALPACA_UNIQUE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:safetymonitor:u-safety:safe",
+          "category": "risk",
+          "type": "integer",
+          "min": 0,
+          "max": 3,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "weather": {
+      "external_id": "ext:test-integration:observingconditions:u-weather",
+      "should_poll": false,
+      "params": ["ALPACA_HOST", "ALPACA_PORT", "ALPACA_TYPE", "ALPACA_NUMBER", "ALPACA_UNIQUE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -60,
+          "max": 60,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:dew_point",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -60,
+          "max": 60,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:humidity",
+          "category": "humidity-sensor",
+          "type": "decimal",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:pressure",
+          "category": "pressure-sensor",
+          "type": "decimal",
+          "unit": "hPa",
+          "min": 300,
+          "max": 1100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:cloud_cover",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:sky_quality",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 30,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:observingconditions:u-weather:sky_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -60,
+          "max": 60,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "roof": {
+      "external_id": "ext:test-integration:dome:a1b2-c3",
+      "should_poll": false,
+      "params": ["ALPACA_HOST", "ALPACA_PORT", "ALPACA_TYPE", "ALPACA_NUMBER", "ALPACA_UNIQUE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:dome:a1b2-c3:shutter",
+          "category": "shutter",
+          "type": "state",
+          "min": -1,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:dome:a1b2-c3:roof_closed",
+          "category": "opening-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:dome:a1b2-c3:shutter_status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "mount": {
+      "external_id": "ext:test-integration:telescope:u-mount",
+      "should_poll": false,
+      "params": ["ALPACA_HOST", "ALPACA_PORT", "ALPACA_TYPE", "ALPACA_NUMBER", "ALPACA_UNIQUE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:telescope:u-mount:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:telescope:u-mount:tracking",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        }
+      ]
+    },
+    "flat": {
+      "external_id": "ext:test-integration:covercalibrator:u-flat",
+      "should_poll": false,
+      "params": ["ALPACA_HOST", "ALPACA_PORT", "ALPACA_TYPE", "ALPACA_NUMBER", "ALPACA_UNIQUE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:covercalibrator:u-flat:cover",
+          "category": "shutter",
+          "type": "state",
+          "min": -1,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:covercalibrator:u-flat:cover_status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:covercalibrator:u-flat:calibrator",
+          "category": "switch",
+          "type": "dimmer",
+          "min": 0,
+          "max": 255,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        }
+      ]
+    },
+    "box": {
+      "external_id": "ext:test-integration:switch:u-box",
+      "should_poll": false,
+      "params": ["ALPACA_HOST", "ALPACA_PORT", "ALPACA_TYPE", "ALPACA_NUMBER", "ALPACA_UNIQUE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:switch:u-box:switch_0",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:switch:u-box:switch_1",
+          "category": "switch",
+          "type": "dimmer",
+          "min": 0,
+          "max": 100,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:switch:u-box:switch_2",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 15,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "discovery",
+        "type": "boolean"
+      },
+      {
+        "key": "servers",
+        "type": "string"
+      },
+      {
+        "key": "poll_seconds",
+        "type": "select"
+      },
+      {
+        "key": "control_section",
+        "type": "section"
+      },
+      {
+        "key": "allow_control",
+        "type": "boolean"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "poll_seconds": ["2", "5", "10", "30"],
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "observatory",
+        "settings": []
+      },
+      {
+        "key": "devices",
+        "settings": []
+      }
+    ],
+    "widget_actions": ["open_roof", "close_roof", "secure", "scan"],
+    "scene_triggers": [
+      {
+        "key": "shutter_error",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "kind",
+            "options": ["roof", "cover"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "kind",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "secure_observatory",
+        "fields": [
+          {
+            "key": "park_telescopes",
+            "options": []
+          },
+          {
+            "key": "close_roofs",
+            "options": []
+          },
+          {
+            "key": "close_covers",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "commands",
+            "type": "number"
+          },
+          {
+            "key": "errors",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "park",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "unpark",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      }
+    ]
+  }
+}

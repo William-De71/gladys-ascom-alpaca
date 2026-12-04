@@ -1,0 +1,18 @@
+Gladys ASCOM Alpaca integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the ASCOM Alpaca servers of the user's own network. ASCOM and
+Alpaca are standards of the ASCOM Initiative; this integration is not
+affiliated with nor endorsed by the ASCOM Initiative.
+
+Protocol knowledge
+------------------
+The routes, the parameters, the answers and the error numbers come from the
+official Alpaca specifications of the ASCOM Initiative (AlpacaDeviceAPI_v1.yaml
+and AlpacaManagementAPI_v1.yaml, MIT license, https://ascom-standards.org/api/)
+and the ASCOM Master Interface Definitions. The discovery datagram
+("alpacadiscovery1" on UDP 32227, answered with {"AlpacaPort": n}) was checked
+in the official ASCOM libraries shipped with the Alpaca simulators. No code was
+copied from anywhere.
